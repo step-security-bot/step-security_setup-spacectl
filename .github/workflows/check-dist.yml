@@ -1,0 +1,27 @@
+name: check dist
+
+on:
+  pull_request:
+    paths-ignore:
+      - "**.md"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  check-dist:
+    name: 📦 Check dist
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Check if TypeScript is compiled
+        run: |
+          npm run build
+          git diff --name-only --exit-code dist/
