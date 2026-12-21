@@ -1,0 +1,45 @@
+{
+  "name": "@step-security/setup-spacectl",
+  "private": true,
+  "version": "2.6.0",
+  "description": "GitHub Action to install spacectl",
+  "main": "dist/index.js",
+  "scripts": {
+    "format": "prettier --write src/*.ts",
+    "format:check": "prettier --check 'src/**/*.ts'",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=cjs --outfile=dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/step-security/setup-spacectl.git"
+  },
+  "keywords": [
+    "spacectl",
+    "spacelift",
+    "github",
+    "action"
+  ],
+  "author": "step-security",
+  "publisher": "step-security",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/step-security/setup-spacectl/issues"
+  },
+  "homepage": "https://github.com/step-security/setup-spacectl#readme",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.0.0",
+    "@actions/tool-cache": "^4.0.0",
+    "axios": "^1.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.0.3",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  }
+}
